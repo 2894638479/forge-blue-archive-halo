@@ -8,11 +8,15 @@ import net.minecraft.client.MinecraftClient
 import net.minecraft.client.gui.screen.Screen
 import net.minecraftforge.client.ConfigScreenHandler
 import net.minecraftforge.fml.ModLoadingContext
-import net.minecraftforge.fml.common.Mod
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext
 
-@Mod("blue_archive_halo")
-class BlueArchiveHaloClientForge {
-    init {
+object BlueArchiveHaloClientForge {
+    fun initClient() {
+        FMLJavaModLoadingContext.get().modEventBus.addListener(this::onClientSetup)
+    }
+    
+    private fun onClientSetup(event: FMLClientSetupEvent) {
         BlockEntityRendererRegistryImpl.register(
             BlockEntityType.BEACON,
             ::BeaconHaloRenderer
